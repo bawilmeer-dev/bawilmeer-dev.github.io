@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilmer Hernandez — Soporte TI · Redes · Sistemas | Portafolio</title>
+<meta name="description" content="Portafolio de Wilmer Hernandez: Técnico en Sistemas y Tecnólogo en Redes de Datos. Soporte TI N1/N2, mantenimiento de equipos, redes LAN/WAN, cableado estructurado y ciberseguridad. Valledupar, Colombia.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Wilmer Hernandez — Soporte TI · Redes · Sistemas">
+<meta property="og:description" content="Técnico en Sistemas y Tecnólogo en Redes de Datos. Soporte TI, redes, ciberseguridad y virtualización.">
+<meta property="og:image" content="https://avatars.githubusercontent.com/bawilmeer-dev">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='10' y='12' width='44' height='30' rx='4' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M20 52h24M32 42v10' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0e1529; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+  --line:rgba(148,163,184,.18); --text:#e7eaf3; --muted:#9aa3b5;
+  --cyan:#22d3ee; --violet:#818cf8; --green:#34d399; --amber:#fbbf24; --pink:#f472b6;
+  --grad:linear-gradient(90deg,#22d3ee,#818cf8 55%,#c084fc);
+  --radius:16px; --shadow:0 20px 50px -20px rgba(2,6,23,.65);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(600px 300px at 85% -10%,rgba(129,140,248,.16),transparent 60%),
+  radial-gradient(700px 350px at 0% 10%,rgba(34,211,238,.12),transparent 60%),
+  radial-gradient(500px 300px at 50% 110%,rgba(192,132,252,.10),transparent 60%);}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.container{width:min(1140px,92%);margin-inline:auto}
+section{padding:88px 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h2.title{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800;margin:.55rem 0 1.1rem;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,16,32,.72);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{font-weight:800;font-size:1.12rem;display:flex;align-items:center;gap:.55rem}
+.brand .mark{width:34px;height:34px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#061019;font-size:.95rem}
+.nav ul{display:flex;gap:1.35rem;list-style:none;align-items:center}
+.nav a.link{font-size:.92rem;color:var(--muted);transition:color .2s}
+.nav a.link:hover,.nav a.link.active{color:var(--text)}
+.nav .cta{padding:.5rem 1.05rem;border-radius:999px;background:var(--grad);color:#061019;font-weight:700;font-size:.88rem;transition:transform .2s}
+.nav .cta:hover{transform:translateY(-2px)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:.45rem .6rem;cursor:pointer;font-size:1.05rem}
+
+/* HERO */
+.hero{padding:120px 0 70px;display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center;min-height:92vh}
+.hero h1{font-size:clamp(2.3rem,5.5vw,3.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin:.7rem 0 .4rem}
+.hero .typed{font-family:'JetBrains Mono',monospace;font-size:clamp(1rem,2.4vw,1.45rem);font-weight:600;min-height:2.4em;display:flex;align-items:center;gap:.35rem}
+.caret{width:9px;height:1.35em;background:var(--cyan);animation:blink 1s steps(2) infinite;border-radius:2px}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{margin:1.1rem 0 1.5rem;max-width:560px;color:var(--muted);font-size:1.02rem}
+.chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.8rem}
+.chip{border:1px solid var(--line);background:var(--panel);padding:.4rem .85rem;border-radius:999px;font-size:.82rem;color:var(--muted);display:inline-flex;align-items:center;gap:.45rem}
+.chip svg{width:14px;height:14px;color:var(--cyan)}
+.btns{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.8rem 1.5rem;border-radius:12px;font-weight:700;font-size:.95rem;transition:transform .2s,box-shadow .2s;border:1px solid transparent;cursor:pointer}
+.btn.primary{background:var(--grad);color:#061019;box-shadow:0 12px 30px -12px rgba(34,211,238,.55)}
+.btn.ghost{border-color:var(--line);background:var(--panel);color:var(--text)}
+.btn.ghost svg{width:18px;height:18px}
+.btn:hover{transform:translateY(-3px)}
+.hero-right{display:flex;flex-direction:column;align-items:center;gap:1.4rem}
+.avatar-wrap{position:relative;padding:6px;border-radius:26px;background:var(--grad);width:min(300px,70vw);box-shadow:var(--shadow)}
+.avatar-wrap img{border-radius:22px;background:var(--bg2);aspect-ratio:1;object-fit:cover;width:100%}
+.status-card{width:min(300px,80vw);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.15rem;backdrop-filter:blur(10px)}
+.status-card .row{display:flex;align-items:center;gap:.6rem;padding:.42rem 0;font-size:.9rem}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);flex:none;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.socials{display:flex;gap:.7rem;margin-top:1.5rem}
+.socials a{width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;color:var(--muted);transition:.2s}
+.socials a:hover{color:var(--cyan);border-color:var(--cyan);transform:translateY(-3px)}
+.socials svg{width:19px;height:19px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.15rem;text-align:center}
+.stat b{font-size:1.6rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+/* CARDS / GRIDS */
+.grid{display:grid;gap:1.1rem}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;transition:transform .25s,border-color .25s,box-shadow .25s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);border-color:rgba(34,211,238,.45);box-shadow:var(--shadow)}
+.card h3{font-size:1.06rem;font-weight:700;margin-bottom:.5rem}
+.card p,.card li{font-size:.9rem;color:var(--muted)}
+.card ul{list-style:none;margin-top:.6rem}
+.card li{padding:.22rem 0;display:flex;gap:.5rem;align-items:flex-start}
+.card li::before{content:"▸";color:var(--cyan);flex:none}
+.svc-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(129,140,248,.18));border:1px solid var(--line);display:grid;place-items:center;color:var(--cyan);margin-bottom:.9rem}
+.svc-icon svg{width:23px;height:23px}
+
+/* SKILLS */
+.cats{display:grid;gap:1.4rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem}
+.tile{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:.95rem .8rem;display:flex;flex-direction:column;align-items:center;gap:.55rem;text-align:center;transition:.2s;overflow:hidden}
+.tile:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.tile span{font-size:.8rem;color:var(--text);line-height:1.3}
+.logo-box{position:relative;width:34px;height:34px;display:grid;place-items:center}
+.logo-box img{width:30px;height:30px;object-fit:contain;z-index:1;position:relative}
+.logo-box .fb{position:absolute;inset:0;display:grid;place-items:center;font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.72rem;border-radius:8px;background:rgba(34,211,238,.14);border:1px solid rgba(34,211,238,.35);color:var(--cyan)}
+img.logoErr{visibility:hidden}
+.tile.sub{grid-column:span 1}
+.distro{grid-column:1/-1}
+
+/* CERTS */
+.cert{display:flex;gap:1rem;align-items:flex-start}
+.cert .logo-box{width:44px;height:44px;flex:none}
+.cert .logo-box img{width:36px;height:36px}
+.cert-side{min-width:200px}
+.cert h3{margin-bottom:.25rem}
+.badges{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.55rem}
+.badge{font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.28rem .6rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--panel)}
+
+/* LABS */
+.lab{padding:0;overflow:hidden}
+.lab img{width:100%;height:200px;object-fit:cover;filter:saturate(1.05)}
+.lab .lab-body{padding:1.3rem 1.4rem 1.5rem}
+.lab .tag{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:var(--cyan);letter-spacing:.08em;text-transform:uppercase}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--violet),transparent)}
+.tl-item{position:relative;padding-bottom:2.2rem}
+.tl-item::before{content:"";position:absolute;left:-2rem;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.6)}
+.tl-item .when{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--cyan)}
+.tl-item h3{font-size:1.12rem;margin:.3rem 0 .15rem}
+.tl-item .where{font-size:.88rem;color:var(--muted);margin-bottom:.6rem}
+
+/* EDUCATION + CONTACT */
+.edu-card{display:flex;gap:1rem;align-items:flex-start}
+.edu-card .svc-icon{margin:0;flex:none}
+.contact-card{background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:20px;padding:2.4rem;text-align:center}
+.contact-row{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center;margin-top:1.4rem}
+.contact-info{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:center;margin-top:1.6rem;color:var(--muted);font-size:.92rem}
+.contact-info div{display:flex;align-items:center;gap:.5rem}
+.contact-info svg{width:16px;height:16px;color:var(--cyan)}
+
+footer{border-top:1px solid var(--line);padding:2rem 0;text-align:center;color:var(--muted);font-size:.85rem}
+footer .heart{color:var(--pink)}
+
+/* REVEAL */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+
+@media (max-width:960px){
+  .hero{grid-template-columns:1fr;padding-top:110px;text-align:center;min-height:0}
+  .hero .typed{justify-content:center}
+  .hero p.lead{margin-inline:auto}
+  .chips,.btns,.socials,.hero-right{justify-content:center;margin-inline:auto}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .g2{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  section{padding:64px 0}
+  .burger{display:block}
+  .menu{position:fixed;top:66px;right:0;left:0;background:rgba(11,16,32,.97);border-bottom:1px solid var(--line);display:none;flex-direction:column;padding:1.2rem 6% 1.6rem;gap:1rem}
+  .menu.open{display:flex}
+  .menu ul{flex-direction:column;align-items:flex-start;gap:1rem}
+  .g3{grid-template-columns:1fr}
+  .nav .cta{display:none}
+}
+</style>
+</head>
+<body>
+<script>document.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.classList.add('logoErr')},true);document.documentElement.classList.add('js');</script>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="#inicio"><span class="mark">WH</span> Wilmer Hernandez</a>
+    <button class="burger" id="burger" aria-label="Abrir menú">☰</button>
+    <nav class="menu" id="menu">
+      <ul>
+        <li><a class="link" href="#sobre-mi">Sobre mí</a></li>
+        <li><a class="link" href="#servicios">Lo que hago</a></li>
+        <li><a class="link" href="#competencias">Competencias</a></li>
+        <li><a class="link" href="#certificaciones">Certificaciones</a></li>
+        <li><a class="link" href="#laboratorios">Laboratorios</a></li>
+        <li><a class="link" href="#experiencia">Experiencia</a></li>
+        <li><a class="cta" href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero container" id="inicio">
+  <div>
+    <span class="eyebrow">Portafolio · Valledupar, Colombia</span>
+    <h1>Wilmer <span class="grad-text">Hernandez</span></h1>
+    <div class="typed"><span id="typed"></span><span class="caret"></span></div>
+    <p class="lead">Técnico en Sistemas y Tecnólogo en Gestión de Redes de Datos. Me muevo por toda el área de TI: instalo, reparo, configuro, cableo y doy soporte — cambiando de rol según lo que pida el puesto, siempre con el usuario al centro y el ticket resuelto a tiempo.</p>
+    <div class="chips">
+      <span class="chip">⏱ +1 año de experiencia</span>
+      <span class="chip">🌐 Presencial · Remoto</span>
+      <span class="chip">🇬🇧 Inglés B2</span>
+      <span class="chip">✅ Disponibilidad inmediata</span>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="#laboratorios">Ver laboratorios ▸</a>
+      <a class="btn ghost" href="CV_Wilmer_Hernandez.pdf" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar CV
+      </a>
+    </div>
+    <div class="socials">
+      <a href="https://github.com/bawilmeer-dev" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.8 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+      </a>
+      <a href="mailto:bawilmeer@gmail.com" aria-label="Correo" title="Envíame un correo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+      </a>
+      <a href="https://wa.me/573243761688" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.9 1.22 3.1.15.2 2.11 3.22 5.1 4.51.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35ZM12.05 21.79h-.02a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.82 9.82 0 0 1 9.89 9.89c0 5.45-4.44 9.88-9.89 9.88Zm8.42-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.05 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.46-8.41Z"/></svg>
+      </a>
+    </div>
+  </div>
+  <div class="hero-right reveal">
+    <div class="avatar-wrap"><img src="https://avatars.githubusercontent.com/bawilmeer-dev" alt="Foto de perfil de Wilmer Hernandez"></div>
+    <div class="status-card">
+      <div class="row"><span class="dot"></span><span><b>Disponible</b>&nbsp;para nuevos retos</span></div>
+      <div class="row" style="border-top:1px solid var(--line)">🖥️ <span>Soporte TI N1/N2</span></div>
+      <div class="row" style="border-top:1px solid var(--line)">📡 <span>Redes &amp; Conectividad</span></div>
+      <div class="row" style="border-top:1px solid var(--line)">🛠️ <span>Mantenimiento de Equipos</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<div class="container stats reveal">
+  <div class="stat"><b>1+</b><span>año en soporte TI N1/N2</span></div>
+  <div class="stat"><b>5</b><span>certificaciones técnicas</span></div>
+  <div class="stat"><b>3</b><span>laboratorios propios</span></div>
+  <div class="stat"><b>B2</b><span>inglés profesional</span></div>
+</div>
+
+<!-- ============ SOBRE MI ============ -->
+<section id="sobre-mi">
+  <div class="container">
+    <span class="eyebrow">Quién soy</span>
+    <h2 class="title">Sobre mí</h2>
+    <div class="grid g2">
+      <div class="card reveal">
+        <h3>🧑‍💻 Perfil profesional</h3>
+        <p>Un profesional <b>multitarea</b> del área de TI: técnico en sistemas con puerta abierta a los roles que la operación necesite — soporte a usuarios N1/N2, mantenimiento de equipos, instalación de sistemas operativos, redes TCP/IP y cableado estructurado. Trabajo directo con usuarios en entornos del <b>sector salud (EPS)</b>, gestionando incidentes bajo SLA, documentando cada ticket (síntoma, causa y solución) y coordinando con equipos técnicos de forma remota y presencial.</p>
+        <ul>
+          <li>Manejo de <b>Windows 10/11</b>; usuario habitual de <b>Linux</b> — probando y comparando distribuciones (<i>distro hopper</i>).</li>
+          <li>Gestión de accesos, cuentas y contraseñas; fundamentos de <b>ciberseguridad</b>.</li>
+          <li>Vocación de servicio, buena comunicación y aprendizaje continuo de sistemas de información y normativa institucional.</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3>🧭 Cómo trabajo</h3>
+        <ul>
+          <li><b>Priorización por severidad, urgencia y SLA</b> acordado con el cliente.</li>
+          <li>Escalamiento y coordinación de incidentes con herramientas remotas: AnyDesk, TeamViewer, RDP.</li>
+          <li>Registro y trazabilidad completa de tickets en ServiceNow y Jira Service Management.</li>
+          <li>Inventario y auditoría de activos tecnológicos.</li>
+          <li>Práctica continua en laboratorios: Windows Server/AD, Packet Tracer y VirtualBox.</li>
+        </ul>
+        <div class="badges">
+          <span class="badge">Servicio</span><span class="badge">Comunicación</span><span class="badge">Autonomía</span><span class="badge">Organización</span><span class="badge">Curiosidad técnica</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LO QUE HAGO ============ -->
+<section id="servicios" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Roles según el puesto</span>
+    <h2 class="title">Lo que hago — <span class="grad-text">un todoterreno para tu área de TI</span></h2>
+    <p class="muted" style="max-width:640px;margin-bottom:1.6rem">Un solo talento que cubre varios puestos del área: contrátame como el rol que tu equipo necesite hoy, y mañana me muevo al siguiente sin fricción.</p>
+    <div class="grid g3">
+      <div class="card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="12" rx="2"/><path d="M6 20h12M12 16v4M8 9l-2 2 2 2M16 9l2 2-2 2"/></svg></div>
+        <h3>Soporte técnico N1/N2</h3>
+        <p>Atención presencial y remota: diagnóstico y resolución de incidentes de hardware, software y periféricos, con gestión de tickets y cumplimiento de SLA.</p>
+      </div>
+      <div class="card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+        <h3>Mantenimiento de equipos</h3>
+        <p>Preventivo y correctivo de PC e impresoras: repaso, limpieza, diagnóstico, repuestos e instalación de sistemas operativos y software.</p>
+      </div>
+      <div class="card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="8" height="8" rx="2"/><rect x="14" y="2" width="8" height="8" rx="2"/><rect x="2" y="14" width="8" height="8" rx="2"/><rect x="14" y="14" width="8" height="8" rx="2"/></svg></div>
+        <h3>Redes &amp; cableado</h3>
+        <p>Instalación y certificación de cableado Cat5e/Cat6, diagnóstico TCP/IP, DNS y DHCP, WiFi, VLANs y configuración básica de switches y routers Cisco.</p>
+      </div>
+      <div class="card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v6H4zM4 14h16v6H4z"/><circle cx="7" cy="7" r="1" fill="currentColor"/><circle cx="7" cy="17" r="1" fill="currentColor"/></svg></div>
+        <h3>Sistemas operativos</h3>
+        <p>Instalación y configuración de Windows y Microsoft 365 (Outlook, Teams, OneDrive); gestión de cuentas, accesos y Active Directory básico. En mi tiempo libre, distro hopping en Linux.</p>
+      </div>
+      <div class="card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg></div>
+        <h3>Mesa de ayuda remota</h3>
+        <p>Soporte con AnyDesk, TeamViewer y RDP para usuarios fuera de la mesa: guías, acompañamiento en línea y cierre con evidence.</p>
+      </div>
+      <div class="card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg></div>
+        <h3>Tickets e inventario</h3>
+        <p>Apertura, seguimiento, cierre y documentación completa en <b>ServiceNow</b> y <b>Jira</b>; apoyo en inventario y auditoría de activos TI.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPETENCIAS ============ -->
+<section id="competencias" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Stack técnico</span>
+    <h2 class="title">Competencias clave</h2>
+    <div class="cats">
+      <div class="card reveal">
+        <h3>🖥️ Soporte y mantenimiento</h3>
+        <div class="tiles" style="margin-top:.8rem">
+          <div class="tile"><div class="logo-box"><span class="fb">WIN</span><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/windows8/windows8-original.svg" alt="Windows"></div><span>Windows 10/11</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">HW</span></div><span>Hardware: diagnóstico y reparación</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">MJ</span></div><span>Impresoras y periféricos</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">SN</span></div><span>ServiceNow</span></div>
+          <div class="tile"><div class="logo-box"><img src="https://cdn.simpleicons.org/jira/0052CC" alt="Jira"></div><span>Jira Service Management</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">NV</span></div><span>AnyDesk · TeamViewer · RDP</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">SL</span></div><span>Cumplimiento de SLA</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">IN</span></div><span>Inventario de activos TI</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>🌐 Redes y conectividad</h3>
+        <div class="tiles" style="margin-top:.8rem">
+          <div class="tile"><div class="logo-box"><img src="https://cdn.simpleicons.org/cisco/1589B2" alt="Cisco"></div><span>Cisco Packet Tracer</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">TK</span></div><span>Cableado Cat5e/Cat6</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">IP</span></div><span>TCP/IP · DNS · DHCP</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">VL</span></div><span>LAN/WAN · VLANs</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">SW</span></div><span>Switches y routers Cisco</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">WF</span></div><span>WiFi y diagnóstico LAN</span></div>
+        </div>
+      </div>
+      <div class="card reveal">
+        <h3>🛡️ Sistemas operativos y seguridad</h3>
+        <div class="tiles" style="margin-top:.8rem">
+          <div class="tile"><div class="logo-box"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg" alt="Linux"></div><span>Linux · distro hopper</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">AD</span></div><span>Active Directory básico</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">36</span></div><span>Microsoft 365 (Outlook · Teams · OneDrive)</span></div>
+          <div class="tile"><div class="logo-box"><img src="https://cdn.simpleicons.org/virtualbox/183A61" alt="VirtualBox"></div><span>VirtualBox</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">SEC</span></div><span>Fundamentos de ciberseguridad</span></div>
+          <div class="tile"><div class="logo-box"><span class="fb">AC</span></div><span>Gestión de accesos y contraseñas</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICACIONES ============ -->
+<section id="certificaciones" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Avaladas por</span>
+    <h2 class="title">Certificaciones</h2>
+    <div class="grid g2">
+      <div class="card cert reveal">
+        <div class="logo-box"><img src="https://cdn.simpleicons.org/cisco/1589B2" alt="Cisco Networking Academy"></div>
+        <div>
+          <h3>IT Essentials — PC Hardware &amp; Software</h3>
+          <p class="muted">Cisco Networking Academy</p>
+          <div class="badges"><span class="badge">Hardware</span><span class="badge">Software</span><span class="badge">Mantenimiento</span></div>
+        </div>
+      </div>
+      <div class="card cert reveal">
+        <div class="logo-box"><img src="https://cdn.simpleicons.org/cisco/1589B2" alt="Cisco Networking Academy"></div>
+        <div>
+          <h3>CCNAv7 — Intro to Networks / Switching, Routing &amp; Wireless</h3>
+          <p class="muted">Cisco Networking Academy</p>
+          <div class="badges"><span class="badge">Redes</span><span class="badge">Enrutamiento</span><span class="badge">Conmutación</span></div>
+        </div>
+      </div>
+      <div class="card cert reveal">
+        <div class="logo-box"><img src="https://cdn.simpleicons.org/cisco/1589B2" alt="Cisco Networking Academy"></div>
+        <div>
+          <h3>Introduction to Cybersecurity</h3>
+          <p class="muted">Cisco Networking Academy</p>
+          <div class="badges"><span class="badge">Seguridad</span><span class="badge">Amenazas</span><span class="badge">Buenas prácticas</span></div>
+        </div>
+      </div>
+      <div class="card cert reveal">
+        <div class="logo-box"><img src="https://cdn.simpleicons.org/cisco/1589B2" alt="Cisco Networking Academy"></div>
+        <div>
+          <h3>Linux Basics</h3>
+          <p class="muted">Cisco Networking Academy</p>
+          <div class="badges"><span class="badge">Linux</span><span class="badge">Shell</span><span class="badge">Distribuciones</span></div>
+        </div>
+      </div>
+      <div class="card cert reveal">
+        <div class="logo-box"><span class="fb">🎓</span></div>
+        <div>
+          <h3>Tecnólogo en Gestión de Redes de Datos</h3>
+          <p class="muted">SENA Colombia</p>
+          <div class="badges"><span class="badge">LAN/WAN</span><span class="badge">Cisco IOS</span><span class="badge">Servidores</span></div>
+        </div>
+      </div>
+      <div class="card cert reveal">
+        <div class="logo-box"><span class="fb">ID</span></div>
+        <div>
+          <h3>Inglés B2 — comunicación profesional</h3>
+          <p class="muted">Compromiso con el aprendizaje continuo</p>
+          <div class="badges"><span class="badge">Español nativo</span><span class="badge">Inglés B2</span><span class="badge">Atención a usuarios</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LABORATORIOS ============ -->
+<section id="laboratorios" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Práctica real, no solo teoría</span>
+    <h2 class="title">Laboratorios técnicos</h2>
+    <div class="grid g3">
+      <div class="card lab reveal">
+        <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=900&q=60" alt="Servidores de red">
+        <div class="lab-body">
+          <span class="tag">Servidor</span>
+          <h3>Windows Server / Active Directory</h3>
+          <p class="muted">Controlador de dominio con Windows Server 2022, cliente Windows 10, IP fija, DNS configurado y acceso remoto por RDP.</p>
+        </div>
+      </div>
+      <div class="card lab reveal">
+        <img src="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=900&q=60" alt="Cables de red en patch panel">
+        <div class="lab-body">
+          <span class="tag">Redes</span>
+          <h3>Cisco Packet Tracer</h3>
+          <p class="muted">Simulación de VLANs, enrutamiento inter-VLAN, NAT/PAT y direccionamiento IP con equipos Cisco.</p>
+        </div>
+      </div>
+      <div class="card lab reveal">
+        <img src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=900&q=60" alt="Pantalla con código">
+        <div class="lab-body">
+          <span class="tag">Virtualización</span>
+          <h3>VirtualBox — entornos multi-VM</h3>
+          <p class="muted">Máquinas Windows y Linux, red NAT, snapshots y administración de entornos virtualizados para pruebas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCIA ============ -->
+<section id="experiencia" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Trayectoria</span>
+    <h2 class="title">Experiencia profesional</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <span class="when">Mar 2026 — Actualidad · Contrato Obra Labor (Freelance)</span>
+        <h3>Técnico de Soporte N1 / Auxiliar de Sistemas</h3>
+        <p class="where">DATT Soluciones · Cliente: Sanitas (Colsanitas EPS) — Valledupar · Presencial / Remoto</p>
+        <div class="card">
+          <ul>
+            <li>Soporte a usuarios en el sector salud: incidentes de hardware, software y periféricos en las instalaciones del cliente.</li>
+            <li>Instalación, configuración y mantenimiento de equipos de cómputo e impresoras.</li>
+            <li>Registro, documentación, escalamiento y seguimiento de tickets — síntoma, causa y solución.</li>
+            <li>Priorización por severidad, urgencia y SLA acordado con el cliente.</li>
+            <li>Coordinación de incidentes con equipos técnicos mediante herramientas de comunicación remota.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <span class="when">Jun 2024 — Jun 2025</span>
+        <h3>Técnico de Sistemas, Redes y Soporte TI N1/N2</h3>
+        <p class="where">Universidad Antonio Nariño — Valledupar · Presencial</p>
+        <div class="card">
+          <ul>
+            <li>Soporte técnico presencial y remoto: hardware, software, redes y periféricos en los dos niveles.</li>
+            <li>Diagnóstico, reparación y mantenimiento preventivo/correctivo de equipos, impresoras y dispositivos.</li>
+            <li>Instalación de sistemas operativos y Microsoft 365 (Outlook, Teams, Word, Excel, OneDrive).</li>
+            <li>Instalación y certificación de cableado estructurado Cat5e/Cat6.</li>
+            <li>Diagnóstico LAN/WAN, TCP/IP, DNS y DHCP; configuración básica de switches/routers Cisco.</li>
+            <li>Gestión de incidentes end-to-end en ServiceNow y Jira Service Management.</li>
+            <li>Apoyo en inventario y auditoría de activos tecnológicos.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EDUCACION ============ -->
+<section id="educacion" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Formación</span>
+    <h2 class="title">Educación</h2>
+    <div class="grid g2">
+      <div class="card edu-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <div>
+          <h3>Tecnólogo en Gestión de Redes de Datos</h3>
+          <p class="muted">SENA Colombia · 2022 — 2024</p>
+          <p>Redes LAN/WAN, Cisco IOS, enrutamiento, conmutación, administración de servidores y ciberseguridad.</p>
+        </div>
+      </div>
+      <div class="card edu-card reveal">
+        <div class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/></svg></div>
+        <div>
+          <h3>Técnico en Sistemas</h3>
+          <p class="muted">SENA Colombia · 2020 — 2021</p>
+          <p>Hardware, software, mantenimiento de equipos y redes básicas.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" style="padding-top:0">
+  <div class="container">
+    <div class="contact-card reveal">
+      <span class="eyebrow" style="justify-content:center">Hablemos</span>
+      <h2 class="title" style="margin-bottom:.4rem">¿Necesitas a alguien que encaje en <span class="grad-text">varios roles de TI</span>?</h2>
+      <p class="muted" style="max-width:560px;margin-inline:auto">Estoy listo para soporte, redes, sistemas o lo que el puesto del día pida. Contáctame: respondo rápido y con disponibilidad inmediata.</p>
+      <div class="contact-row">
+        <a class="btn primary" href="mailto:bawilmeer@gmail.com">✉ Enviar correo</a>
+        <a class="btn ghost" href="https://wa.me/573243761688" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn ghost" href="https://github.com/bawilmeer-dev" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="contact-info">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg> bawilmeer@gmail.com</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2Z"/></svg> +57 324 376 1688</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Valledupar, Cesar · Colombia</div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Wilmer Hernandez · Técnico en Sistemas &amp; Tecnólogo en Redes de Datos</p>
+  <p style="margin-top:.3rem">Portafolio construido con <span class="heart">♥</span> y alojado con GitHub Pages · <a href="https://github.com/bawilmeer-dev/bawilmeer-dev.github.io" target="_blank" rel="noopener" style="color:var(--cyan)">Ver el código fuente</a></p>
+</footer>
+
+<script>
+/* ---- Typewriter de roles multitarea ---- */
+const roles = [
+  "Soporte Técnico TI N1/N2",
+  "Auxiliar / Técnico de Sistemas",
+  "Mantenimiento de Equipos de Cómputo",
+  "Redes LAN/WAN · Cableado Estructurado",
+  "Instalación de Sistemas Operativos",
+  "Mesa de Ayuda y Soporte Remoto",
+  "Fundamentos de Ciberseguridad",
+  "Distro Hopper de Linux 🐧"
+];
+const el = document.getElementById("typed");
+let ri=0, ci=0, del=false;
+function tick(){
+  const t = roles[ri];
+  el.textContent = t.slice(0,ci);
+  if(!del){
+    if(ci < t.length){ ci++; setTimeout(tick,55); }
+    else setTimeout(()=>{ del=true; tick(); },1800);
+  } else {
+    if(ci > 0){ ci--; setTimeout(tick,26); }
+    else { del=false; ri=(ri+1)%roles.length; setTimeout(tick,320); }
+  }
+}
+tick();
+document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---- Reveal on scroll ---- */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target);} }),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(x=>io.observe(x));
+
+/* ---- Nav ---- */
+const burger=document.getElementById('burger'), menu=document.getElementById('menu');
+burger.addEventListener('click',()=>menu.classList.toggle('open'));
+menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+const links=[...document.querySelectorAll('.nav .link')];
+const secs=links.map(l=>document.querySelector(l.getAttribute('href'))).filter(Boolean);
+const spy=new IntersectionObserver(es=>{es.forEach(e=>{ if(e.isIntersecting){ links.forEach(l=>l.classList.toggle('active', l.getAttribute('href')==='#'+e.target.id)); } })},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>
