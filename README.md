@@ -13,6 +13,7 @@ Soporte TI N1/N2 · Mantenimiento de Equipos · Redes LAN/WAN · Cableado Estruc
 - 🖥️ **Competencias clave** — soporte y mantenimiento, redes y conectividad, sistemas operativos y seguridad.
 - 🎓 **Certificaciones** — IT Essentials, CCNAv7, Introducción a la Ciberseguridad, Linux Basics (Cisco Networking Academy) y Tecnólogo en Redes (SENA).
 - 🔬 **Laboratorios técnicos** — Windows Server/AD, Cisco Packet Tracer y VirtualBox.
+- 🧾 **Bitácora Windows Server 2022** — [caso técnico día a día](https://bawilmeer-dev.github.io/proyectos/windows-server-active-directory.html): AD DS, DNS, incidencias y evidencia.
 - 💬 **Contacto directo** — correo, WhatsApp y GitHub.
 
 ## 🛠️ Stack

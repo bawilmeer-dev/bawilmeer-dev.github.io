@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratorio Windows Server 2022 · AD DS, DNS y GPO — Bitácora | Wilmer Hernandez</title>
+<meta name="description" content="Caso técnico documentado día a día: bosque corp.lab con Windows Server 2022 sobre KVM/libvirt. Active Directory, DNS integrado, verificación con dcdiag y acceso RDP desde Linux.">
+<meta name="theme-color" content="#0b1020">
+<meta property="og:title" content="Laboratorio Windows Server 2022 — Bitácora de operación">
+<meta property="og:description" content="Cómo se construyó y verificó un dominio corp.lab desde cero: cronología, incidencias reales y evidencia.">
+<meta property="og:type" content="article">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23818cf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1020'/%3E%3Crect x='10' y='12' width='44' height='30' rx='4' fill='none' stroke='url(%23g)' stroke-width='4'/%3E%3Cpath d='M20 52h24M32 42v10' stroke='url(%23g)' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0e1529; --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+  --line:rgba(148,163,184,.18); --text:#e7eaf3; --muted:#9aa3b5;
+  --cyan:#22d3ee; --violet:#818cf8; --green:#34d399; --amber:#fbbf24; --pink:#f472b6; --red:#f87171;
+  --grad:linear-gradient(90deg,#22d3ee,#818cf8 55%,#c084fc);
+  --radius:16px; --shadow:0 20px 50px -20px rgba(2,6,23,.65);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Sora',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.65;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(600px 300px at 85% -10%,rgba(129,140,248,.16),transparent 60%),
+  radial-gradient(700px 350px at 0% 10%,rgba(34,211,238,.12),transparent 60%),
+  radial-gradient(500px 300px at 50% 110%,rgba(192,132,252,.10),transparent 60%);}
+a{color:inherit;text-decoration:none}
+.container{width:min(1080px,92%);margin-inline:auto}
+section{padding:70px 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:.6rem}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h2.title{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;margin:.55rem 0 .5rem;letter-spacing:-.02em}
+.muted{color:var(--muted)}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(11,16,32,.78);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1rem}
+.brand{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:.55rem}
+.brand .mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#061019;font-size:.9rem}
+.nav .cta{padding:.48rem 1rem;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:.85rem;color:var(--muted);transition:.2s}
+.nav .cta:hover{color:var(--text);border-color:var(--cyan)}
+
+/* HERO */
+.hero{padding:64px 0 34px}
+.crumbs{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--muted);letter-spacing:.05em;margin-bottom:1rem}
+.crumbs a:hover{color:var(--cyan)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin:.5rem 0 .8rem}
+.hero p.lead{max-width:720px;color:var(--muted);font-size:1rem;margin-bottom:1.4rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.4rem}
+.chip{border:1px solid var(--line);background:var(--panel);padding:.34rem .8rem;border-radius:999px;font-size:.78rem;color:var(--muted);font-family:'JetBrains Mono',monospace}
+.chip.on{border-color:rgba(34,211,238,.45);color:var(--cyan)}
+
+/* KPIs */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:2rem}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.05rem;text-align:center}
+.kpi b{display:block;font-size:1.5rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kpi span{font-size:.76rem;color:var(--muted)}
+
+/* CARDS */
+.grid{display:grid;gap:1rem}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.35rem}
+.card h3{font-size:1rem;margin-bottom:.45rem}
+.card p{font-size:.89rem;color:var(--muted)}
+.card ul{list-style:none;margin-top:.6rem}
+.card li{font-size:.87rem;color:var(--muted);padding:.24rem 0;display:flex;gap:.5rem;align-items:flex-start}
+.card li::before{content:"▸";color:var(--cyan);flex:none}
+
+/* FICHA */
+table{width:100%;border-collapse:collapse;font-size:.87rem}
+th,td{text-align:left;padding:.62rem .8rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+td:first-child{color:var(--text);white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+
+/* DIAGRAMA */
+.diagram{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;margin-top:1.2rem}
+.diagram .host{border:1px dashed rgba(34,211,238,.4);border-radius:14px;padding:1.1rem}
+.diagram .host-label{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--cyan);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.9rem}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.node{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:.8rem}
+.node b{display:block;font-size:.9rem}
+.node small{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:.72rem}
+.node .pill{display:inline-block;margin-top:.45rem;font-size:.66rem;padding:.12rem .5rem;border-radius:999px;border:1px solid rgba(52,211,153,.35);color:var(--green);background:rgba(52,211,153,.08)}
+.node .pill.wip{border-color:rgba(251,191,36,.35);color:var(--amber);background:rgba(251,191,36,.08)}
+
+/* TIMELINE BITACORA */
+.log{position:relative;padding-left:1.9rem;margin-top:1.6rem}
+.log::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--cyan),var(--violet),transparent)}
+.day{position:relative;padding-bottom:1.6rem}
+.day::before{content:"";position:absolute;left:-1.9rem;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.55)}
+.day.wip::before{border-color:var(--amber);box-shadow:0 0 14px rgba(251,191,36,.5)}
+.day-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.2rem}
+.day-no{font-weight:800;font-size:1.02rem}
+.when{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan)}
+.status{font-family:'JetBrains Mono',monospace;font-size:.66rem;padding:.14rem .55rem;border-radius:999px;border:1px solid rgba(52,211,153,.35);color:var(--green);background:rgba(52,211,153,.08)}
+.status.wip{border-color:rgba(251,191,36,.35);color:var(--amber);background:rgba(251,191,36,.08)}
+.day .goal{font-size:.88rem;color:var(--text);margin:.35rem 0 .6rem}
+.day .card{padding:1.05rem 1.15rem}
+.day .card h4{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:.75rem 0 .25rem;font-weight:600}
+.day .card h4:first-child{margin-top:0}
+.day .card p,.day .card li{font-size:.86rem;color:var(--muted)}
+.day .card ul{list-style:none;margin-top:.15rem}
+.day .card li{padding:.16rem 0;display:flex;gap:.5rem}
+.day .card li::before{content:"·";color:var(--cyan);font-weight:800}
+.check{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:.8rem}
+
+/* INCIDENCIAS */
+.incident{border-left:3px solid var(--red);padding:.1rem 0 .1rem 1rem;margin:1.1rem 0}
+.incident h3{font-size:.98rem;margin-bottom:.3rem}
+.incident .tag{font-family:'JetBrains Mono',monospace;font-size:.68rem;color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+.incident p{font-size:.87rem;color:var(--muted);margin:.3rem 0}
+.incident code{font-family:'JetBrains Mono',monospace;font-size:.8rem;color:var(--cyan);background:rgba(34,211,238,.08);padding:.1rem .35rem;border-radius:5px}
+
+/* CODE */
+pre{background:#070b17;border:1px solid var(--line);border-radius:12px;padding:1rem 1.1rem;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.7;color:#cbd5e1;margin:.6rem 0}
+pre .c{color:#64748b}
+pre .k{color:#22d3ee}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin-top:.7rem}
+summary{cursor:pointer;font-weight:600;font-size:.92rem;color:var(--text)}
+summary::marker{color:var(--cyan)}
+details p{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+
+/* COMPETENCIAS */
+.skillrow{display:grid;grid-template-columns:220px 1fr;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--line);font-size:.88rem}
+.skillrow:last-child{border-bottom:0}
+.skillrow b{color:var(--text);font-size:.88rem}
+.skillrow span{color:var(--muted)}
+
+/* ROADMAP */
+.road{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.2rem}
+.road .item{display:flex;gap:.7rem;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.8rem .95rem;font-size:.85rem;color:var(--muted)}
+.road .box{width:18px;height:18px;border-radius:5px;border:2px solid var(--line);flex:none;margin-top:.15rem;display:grid;place-items:center;font-size:.7rem;color:#061019}
+.road .item.done .box{background:var(--green);border-color:var(--green)}
+.road .item.done{color:var(--text)}
+.road .item.done .box::after{content:"✓"}
+
+footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--muted)}
+.foot a:hover{color:var(--cyan)}
+.cta-box{background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(129,140,248,.12));border:1px solid var(--line);border-radius:20px;padding:2.2rem;text-align:center}
+.cta-box .btns{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.35rem;border-radius:11px;font-weight:700;font-size:.9rem;border:1px solid transparent;transition:.2s}
+.btn.primary{background:var(--grad);color:#061019}
+.btn.ghost{border-color:var(--line);background:var(--panel)}
+.btn:hover{transform:translateY(-2px)}
+
+@media(max-width:860px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .g3,.g2,.nodes,.road{grid-template-columns:1fr}
+  .skillrow{grid-template-columns:1fr;gap:.2rem}
+  section{padding:54px 0}
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container nav-in">
+    <a class="brand" href="../index.html"><span class="mark">WH</span> Wilmer Hernandez</a>
+    <a class="cta" href="../index.html#laboratorios">← Volver al portafolio</a>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero container">
+  <div class="crumbs"><a href="../index.html">Portafolio</a> / <a href="../index.html#laboratorios">Laboratorios</a> / Windows Server AD</div>
+  <span class="eyebrow">Caso técnico · bitácora de operación</span>
+  <h1>Windows Server 2022:<br><span class="grad-text">AD DS, DNS y GPO</span></h1>
+  <p class="lead">Construcción de un dominio <strong>corp.lab</strong> desde cero sobre KVM/libvirt, documentada sesión por sesión: qué se hizo, cómo se verificó y qué falló por el camino. El objetivo no es mostrar un diagrama bonito, sino demostrar criterio operativo: orden de cambios, puntos de retorno y diagnóstico por capas.</p>
+  <div class="chips">
+    <span class="chip on">Windows Server 2022</span>
+    <span class="chip on">Active Directory</span>
+    <span class="chip on">DNS</span>
+    <span class="chip">KVM / libvirt</span>
+    <span class="chip">RDP · FreeRDP</span>
+    <span class="chip">PowerShell</span>
+    <span class="chip">CachyOS</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><b>4</b><span>sesiones de trabajo</span></div>
+    <div class="kpi"><b>5</b><span>capítulos completados</span></div>
+    <div class="kpi"><b>0</b><span>errores en <code>dcdiag /q</code></span></div>
+    <div class="kpi"><b>5/5</b><span>puertos del DC verificados</span></div>
+  </div>
+</section>
+
+<!-- CONTEXTO -->
+<section>
+  <div class="container">
+    <span class="eyebrow">El reto</span>
+    <h2 class="title">Un dominio no se cae por AD: se cae por DNS</h2>
+    <div class="grid g2" style="margin-top:1.2rem">
+      <div class="card">
+        <h3>Qué había que montar</h3>
+        <p>Un laboratorio que reprodujera la operación real de una empresa pequeña: un controlador de dominio, resolución de nombres interna, un cliente unido al dominio y políticas aplicadas. Todo virtualizado en el equipo, sin hardware dedicado.</p>
+        <ul>
+          <li>Servidor con nombre, IP y hora definitivos antes de promover.</li>
+          <li>Bosque <code>corp.lab</code> con DNS integrado en Active Directory.</li>
+          <li>Registros de servicio (SRV) que permitan a los clientes encontrar el DC.</li>
+          <li>Acceso remoto desde Linux para administrar sin consola.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Por qué importa en soporte TI</h3>
+        <p>El 90 % de los incidentes de dominio que se ven en mesa de ayuda son de resolución de nombres o de reloj, no de credenciales. Este laboratorio existe para reproducir esos fallos a voluntad y aprender a leerlos.</p>
+        <ul>
+          <li>Un cliente con DNS público como secundario falla de forma intermitente.</li>
+          <li>Kerberos tolera 5 minutos de desfase horario; después, niega tickets.</li>
+          <li>Sin registros SRV el dominio existe, pero nadie lo encuentra.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHA -->
+<section style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Ficha técnica</span>
+    <h2 class="title">Arquitectura del laboratorio</h2>
+    <div class="diagram">
+      <div class="host">
+        <div class="host-label">Host físico · CachyOS (Arch) · KVM/QEMU + libvirt + virt-manager</div>
+        <div class="nodes">
+          <div class="node">
+            <b>DC01</b>
+            <small>192.168.122.10 · fija</small>
+            <div><span class="pill">AD DS + DNS · operativo</span></div>
+          </div>
+          <div class="node">
+            <b>WIN10-01</b>
+            <small>DHCP libvirt · previsto</small>
+            <div><span class="pill wip">capítulo 6</span></div>
+          </div>
+          <div class="node">
+            <b>FILE01</b>
+            <small>192.168.122.11 · previsto</small>
+            <div><span class="pill wip">opcional</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="muted" style="font-size:.82rem;margin-top:.9rem">Red NAT por defecto de libvirt <code>192.168.122.0/24</code>, puerta de enlace <code>192.168.122.1</code> en <code>virbr0</code>. Aislamiento total del resto de la red doméstica.</p>
+    </div>
+
+    <div class="table-wrap" style="margin-top:1.2rem">
+      <table>
+        <tr><th>Elemento</th><th>Valor</th><th>Decisión</th></tr>
+        <tr><td>Dominio DNS</td><td><code>corp.lab</code></td><td>Evita <code>.local</code>, que choca con mDNS en Linux y macOS</td></tr>
+        <tr><td>NetBIOS</td><td><code>CORP</code></td><td>Nombre corto para credenciales <code>CORP\usuario</code></td></tr>
+        <tr><td>Controlador</td><td><code>DC01</code> · 192.168.122.10</td><td>IP fija antes de promover; cambiarla después rompe SRV</td></tr>
+        <tr><td>Nivel funcional</td><td>Windows Server 2016 (<code>WinThreshold</code>)</td><td>El más alto que expone Server 2022</td></tr>
+        <tr><td>DNS</td><td>Zona integrada en AD, solo actualizaciones seguras</td><td>Replicación automática y sin registros basura</td></tr>
+        <tr><td>Reenviadores</td><td><code>1.1.1.1</code>, <code>8.8.8.8</code></td><td>El DC resuelve Internet; los clientes no preguntan fuera</td></tr>
+        <tr><td>Cliente previsto</td><td>Windows 10 Pro · <code>WIN10-01</code></td><td>Home no se une a dominio</td></tr>
+        <tr><td>Acceso remoto</td><td>RDP 3389 desde Remmina/FreeRDP</td><td>Administración sin consola virt-viewer</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BITACORA -->
+<section style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Bitácora</span>
+    <h2 class="title">Cuatro sesiones, en orden</h2>
+    <p class="muted" style="max-width:720px">Cada entrada registra el objetivo del día, lo ejecutado, la verificación y el resultado. Es el mismo formato que se usa en un ticket: síntoma, acción, evidencia.</p>
+
+    <div class="log">
+
+      <!-- DIA 1 -->
+      <div class="day">
+        <div class="day-head"><span class="day-no">Día 1</span><span class="when">25 nov 2026</span><span class="status">completado</span></div>
+        <p class="goal">Preparar la base de virtualización: hipervisor, red NAT y herramientas de administración.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>Instalación de KVM/QEMU, libvirt y virt-manager desde los repositorios de CachyOS.</li>
+            <li>Verificación de que el demonio <code>libvirtd</code> arranca y de que el usuario pertenece a los grupos <code>libvirt</code> y <code>kvm</code>.</li>
+            <li>Red NAT por defecto de libvirt: <code>192.168.122.0/24</code>, DHCP y DNS internos de libvirt, salida a Internet a través del host.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p><code>virsh net-list --all</code> muestra <code>default</code> activa; <code>192.168.122.1</code> responde en <code>virbr0</code>.</p>
+          <h4>Resultado</h4>
+          <p>Base lista y aislada del resto de la red. Decisión: usar la red NAT existente en lugar de crear un bridge, para no exponer las VM a la LAN doméstica.</p>
+        </div>
+      </div>
+
+      <!-- DIA 2 -->
+      <div class="day">
+        <div class="day-head"><span class="day-no">Día 2</span><span class="when">9 dic 2026</span><span class="status">completado</span></div>
+        <p class="goal">Primeros arranques de Windows Server en la VM y descarte de la configuración que no servía.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>Creación de la VM con disco <code>qcow2</code>, 2 vCPU, 4 GB de RAM y 50 GB de disco.</li>
+            <li>Instalación de Windows Server 2022 en modo <em>Desktop Experience</em> desde la ISO de evaluación.</li>
+            <li>Primeras pruebas de nombre e IP: se descartaron dos VM de ensayo (<code>winserver01</code> y <code>usuarioslab01</code>) antes de fijar la definitiva.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p>Arranque completo del sistema, red virtio funcionando y salida a Internet desde la VM.</p>
+          <h4>Resultado</h4>
+          <p>Lección aplicada: no promover nada hasta tener nombre, IP y hora definitivos. Las VM de ensayo se descartaron y se empezó limpio con <code>DC01</code>.</p>
+        </div>
+      </div>
+
+      <!-- DIA 3 -->
+      <div class="day">
+        <div class="day-head"><span class="day-no">Día 3</span><span class="when">10 dic 2026</span><span class="status">completado</span></div>
+        <p class="goal">Dejar DC01 con identidad definitiva y promover el bosque <code>corp.lab</code>.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>Nombre del equipo a <code>DC01</code>, IP fija <code>192.168.122.10/24</code>, puerta de enlace <code>192.168.122.1</code>.</li>
+            <li>DNS del propio servidor apuntando a sí mismo: condición necesaria para registrar los SRV.</li>
+            <li>Zona horaria <code>SA Pacific Standard Time</code> antes de tocar el dominio.</li>
+            <li>Instalación del rol <code>AD-Domain-Services</code> con herramientas de administración.</li>
+            <li>Promoción con <code>Install-ADDSForest</code>: bosque y dominio <code>corp.lab</code>, NetBIOS <code>CORP</code>, DNS integrado y catálogo global.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p><code>Get-ADDomain</code> devuelve <code>corp.lab</code>; los servicios <code>NTDS</code>, <code>DNS</code>, <code>Netlogon</code> y <code>Kdc</code> quedan en <em>Running</em>; <code>net share</code> muestra <code>SYSVOL</code> y <code>NETLOGON</code>; <code>dcdiag /q</code> no imprime errores.</p>
+          <h4>Resultado</h4>
+          <p>Dominio operativo. Primer inicio de sesión como <code>CORP\Administrator</code>. Instantánea de libvirt tomada antes de seguir, con el estado “recién promovido”.</p>
+        </div>
+      </div>
+
+      <!-- DIA 4 -->
+      <div class="day wip">
+        <div class="day-head"><span class="day-no">Día 4</span><span class="when">11 dic 2026</span><span class="status wip">en curso</span></div>
+        <p class="goal">DNS avanzado, administración remota por RDP y documentación técnica del proyecto.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>Reenviadores DNS a <code>1.1.1.1</code> y <code>8.8.8.8</code> para que el DC resuelva Internet por los clientes.</li>
+            <li>Zona inversa <code>122.168.192.in-addr.arpa</code> integrada en AD, para resolver IP → nombre.</li>
+            <li>Registros de práctica: <code>file01</code> → <code>192.168.122.11</code> con PTR automático, y alias <code>archivos</code> → <code>file01.corp.lab</code>.</li>
+            <li>Verificación de los registros SRV de LDAP y Kerberos que usan los clientes para localizar el DC.</li>
+            <li>Habilitación de Escritorio remoto en el servidor y conexión desde CachyOS con Remmina sobre FreeRDP.</li>
+            <li>Documentación de los capítulos 1 a 5 en Obsidian: cada comando con su desglose, efecto real y momento de ejecución.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p>Los puertos <code>53</code>, <code>88</code>, <code>389</code>, <code>445</code> y <code>3389</code> responden desde el host. <code>nslookup corp.lab</code> devuelve <code>192.168.122.10</code>.</p>
+          <h4>Resultado</h4>
+          <p>Pendiente la comprobación final de la zona inversa y el alias. Siguiente hito: crear <code>WIN10-01</code> y unirlo al dominio.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- INCIDENCIAS -->
+<section style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Troubleshooting real</span>
+    <h2 class="title">Lo que falló y cómo se resolvió</h2>
+    <p class="muted" style="max-width:720px">Esta es la parte que no aparece en un tutorial: los fallos, el orden de diagnóstico y la evidencia que descarta cada capa.</p>
+
+    <div class="incident">
+      <span class="tag">Incidencia 01 · RDP</span>
+      <h3>Remmina no mostraba el protocolo RDP</h3>
+      <p>El complemento <code>remmina-plugin-rdp.so</code> estaba instalado, pero el desplegable de protocolos no lo listaba.</p>
+      <p><b>Diagnóstico:</b> <code>ldd</code> sobre el plugin reveló dependencias sin resolver: <code>libfreerdp3.so.3</code>, <code>libfreerdp-client3.so.3</code> y <code>libwinpr3.so.3</code>. El paquete <code>freerdp</code> no estaba instalado.</p>
+      <p><b>Solución:</b> instalar <code>freerdp</code> y reiniciar Remmina por completo. Un proceso abierto antes de instalar la dependencia no recarga plugins: había que cerrarlo, no solo abrir otra ventana.</p>
+      <p><b>Evidencia:</b> <code>ldd ... | grep "not found"</code> sin salida y <code>remmina -V</code> listando <code>RDP</code>.</p>
+    </div>
+
+    <div class="incident">
+      <span class="tag">Incidencia 02 · Red</span>
+      <h3>El puerto 3389 aparecía cerrado</h3>
+      <p>La conexión remota fallaba aunque el escritorio remoto ya estaba habilitado en Windows.</p>
+      <p><b>Diagnóstico:</b> <code>virsh domstate DC01</code> devolvió <em>apagado</em>. No era firewall ni RDP: la VM estaba detenida. Comprobación con <code>ping</code> y con un intento TCP directo a <code>192.168.122.10:3389</code>.</p>
+      <p><b>Solución:</b> arrancar la VM y repetir la prueba. Método aplicado: verificar siempre de abajo hacia arriba — VM encendida, IP alcanzable, puerto abierto, servicio arriba, credenciales.</p>
+    </div>
+
+    <div class="incident">
+      <span class="tag">Incidencia 03 · Entorno</span>
+      <h3>Dos contextos de libvirt distintos</h3>
+      <p><code>virsh</code> sin parámetros usa <code>qemu:///session</code>; la VM estaba definida en <code>qemu:///system</code>. El resultado era “no existe ese dominio” con la máquina claramente encendida.</p>
+      <p><b>Solución:</b> usar siempre <code>virsh -c qemu:///system</code> para administrar las VM del sistema, o ejecutar <code>virsh</code> con la conexión correcta en el script.</p>
+    </div>
+
+    <div class="incident" style="border-left-color:var(--amber)">
+      <span class="tag" style="color:var(--amber)">Incidencia 04 · Cosmético</span>
+      <h3>Aviso de KWallet al abrir Remmina</h3>
+      <p>El plugin <code>remmina-plugin-kwallet.so</code> no cargaba por falta de <code>libKF5Wallet.so.5</code>. No afecta la conexión: solo impide guardar contraseñas en el llavero de KDE.</p>
+      <p><b>Decisión:</b> no instalar dependencias de KDE en un entorno que no las usa. Se documenta el aviso y se escribe la clave cuando haga falta.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMANDOS -->
+<section style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Método</span>
+    <h2 class="title">Los comandos que sostienen el dominio</h2>
+    <p class="muted" style="max-width:720px">No es una lista para copiar: cada bloque tiene el orden en que se ejecuta y la razón de ese orden.</p>
+
+    <details open>
+      <summary>1 · Identidad del servidor — antes de promover</summary>
+      <p>Cambiar nombre o IP después de promover obliga a limpiar metadatos en AD. Por eso todo se fija primero.</p>
+      <pre><span class="c"># Ver el nombre real del adaptador: todos los comandos siguientes lo usan</span>
+<span class="k">Get-NetAdapter</span>
+
+<span class="c"># IP fija en la red NAT de libvirt (solo si no está puesta ya)</span>
+<span class="k">New-NetIPAddress</span> -InterfaceAlias "Ethernet" -IPAddress 192.168.122.10 `
+                 -PrefixLength 24 -DefaultGateway 192.168.122.1
+
+<span class="c"># El DC se apunta a sí mismo: sin esto no registra sus SRV</span>
+<span class="k">Set-DnsClientServerAddress</span> -InterfaceAlias "Ethernet" -ServerAddresses 192.168.122.10
+
+<span class="c"># Kerberos rechaza más de 5 minutos de desfase</span>
+<span class="k">Set-TimeZone</span> -Id "SA Pacific Standard Time"
+
+<span class="c"># Nombre definitivo y reinicio</span>
+<span class="k">Rename-Computer</span> -NewName "DC01" -Restart</pre>
+      <p><b>Verificación:</b> <code>hostname</code> devuelve <code>DC01</code>; <code>ipconfig /all</code> muestra IP fija y DNS <code>192.168.122.10</code>; <code>Test-NetConnection 1.1.1.1 -Port 443</code> devuelve <code>True</code>.</p>
+    </details>
+
+    <details>
+      <summary>2 · Promoción del bosque — el paso irreversible</summary>
+      <p>Instalar el rol no crea el dominio. La promoción sí: crea <code>ntds.dit</code>, SYSVOL y los registros SRV.</p>
+      <pre><span class="c"># Solo copia binarios y consolas; el servidor sigue sin dominio</span>
+<span class="k">Install-WindowsFeature</span> -Name AD-Domain-Services -IncludeManagementTools
+
+<span class="c"># Crea el bosque, el dominio y el DNS integrado</span>
+<span class="k">Install-ADDSForest</span> `
+  -DomainName "corp.lab" `
+  -DomainNetbiosName "CORP" `
+  -ForestMode WinThreshold -DomainMode WinThreshold `
+  -InstallDns:$true `
+  -SafeModeAdministratorPassword (Read-Host -AsSecureString "Clave DSRM") `
+  -Force:$true</pre>
+      <p><b>Por qué <code>WinThreshold</code>:</b> es el nivel funcional de Windows Server 2016, el más alto que ofrece Server 2022. <b>Por qué la clave DSRM:</b> es el único acceso de recuperación si el directorio no arranca.</p>
+      <p><b>Verificación:</b> <code>Get-ADDomain</code>, <code>Get-Service NTDS, DNS, Netlogon, Kdc</code>, <code>net share</code> y <code>dcdiag /q</code> sin salida.</p>
+    </details>
+
+    <details>
+      <summary>3 · DNS — resolver el dominio y resolver Internet</summary>
+      <p>La zona <code>corp.lab</code> la crea la promoción. Lo que se añade después son los reenviadores, la zona inversa y los registros de servicio.</p>
+      <pre><span class="c"># Lo que el DC no sabe, lo pregunta fuera</span>
+<span class="k">Set-DnsServerForwarder</span> -IPAddress 1.1.1.1, 8.8.8.8
+
+<span class="c"># Zona inversa: 192.168.122.0/24 se escribe al revés + .in-addr.arpa</span>
+<span class="k">Add-DnsServerPrimaryZone</span> -NetworkId "192.168.122.0/24" -ReplicationScope Domain
+
+<span class="c"># Registro A con su PTR automático</span>
+<span class="k">Add-DnsServerResourceRecordA</span> -Name "file01" -ZoneName "corp.lab" `
+  -IPv4Address 192.168.122.11 -CreatePtr
+
+<span class="c"># Alias: apunta a un nombre, nunca a una IP</span>
+<span class="k">Add-DnsServerResourceRecordCName</span> -Name "archivos" `
+  -HostNameAlias "file01.corp.lab" -ZoneName "corp.lab"
+
+<span class="c"># El registro que usan los clientes para encontrar el DC</span>
+<span class="k">Resolve-DnsName</span> -Name _ldap._tcp.dc._msdcs.corp.lab -Type SRV
+
+<span class="c"># Diagnóstico completo del DNS del controlador</span>
+<span class="k">dcdiag</span> /test:dns /v</pre>
+      <p><b>Regla del laboratorio:</b> los clientes usan solo <code>192.168.122.10</code>. El DC resuelve Internet con los reenviadores. Un DNS público como secundario en un cliente provoca fallos intermitentes de inicio de sesión.</p>
+    </details>
+
+    <details>
+      <summary>4 · Diagnóstico — cómo se comprueba cada capa</summary>
+      <pre><span class="c"># ¿La VM está encendida?</span>
+<span class="k">virsh</span> -c qemu:///system domstate DC01
+
+<span class="c"># ¿El puerto responde de verdad? (TCP, no ICMP)</span>
+<span class="k">Test-NetConnection</span> 192.168.122.10 -Port 389
+
+<span class="c"># ¿El dominio resuelve?</span>
+<span class="k">Resolve-DnsName</span> corp.lab
+<span class="k">nslookup</span> 192.168.122.10      <span class="c"># consulta inversa: IP → nombre</span>
+
+<span class="c"># ¿El cliente encuentra el DC?</span>
+<span class="k">nltest</span> /dsgetdc:corp.lab
+
+<span class="c"># ¿El DC está sano?</span>
+<span class="k">dcdiag</span> /q</pre>
+      <p>Orden de diagnóstico aplicado en todo el proyecto: VM → red → puerto → servicio → registro DNS → credenciales. Nunca se salta una capa sin evidencia de la anterior.</p>
+    </details>
+  </div>
+</section>
+
+<!-- COMPETENCIAS -->
+<section style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Qué demuestra</span>
+    <h2 class="title">Competencias con evidencia, no con adjetivos</h2>
+    <div class="card" style="margin-top:1.2rem">
+      <div class="skillrow"><b>Administración de Windows Server</b><span>Instalación, roles, servicios, comprobación de estado y configuración de red en Server 2022.</span></div>
+      <div class="skillrow"><b>Active Directory</b><span>Diseño de bosque y dominio, promoción de DC, catálogo global, verificación de FSMO y replicación.</span></div>
+      <div class="skillrow"><b>DNS corporativo</b><span>Zonas integradas en AD, reenviadores, zona inversa, registros A/CNAME/SRV y diagnóstico con <code>dcdiag</code>.</span></div>
+      <div class="skillrow"><b>Virtualización</b><span>KVM/QEMU sobre libvirt, red NAT, discos qcow2, instantáneas como punto de retorno.</span></div>
+      <div class="skillrow"><b>Troubleshooting metódico</b><span>Diagnóstico por capas con evidencia: dependencias con <code>ldd</code>, estado de VM, puertos TCP, servicios.</span></div>
+      <div class="skillrow"><b>Administración remota</b><span>RDP desde Linux con Remmina/FreeRDP, resolución de dependencias y manejo de certificados autofirmados.</span></div>
+      <div class="skillrow"><b>Documentación operativa</b><span>Bitácora por sesión, fichas de comando con efecto real y runbook de verificación reproducible.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow">Continuidad</span>
+    <h2 class="title">Roadmap del laboratorio</h2>
+    <p class="muted" style="max-width:720px">El proyecto sigue abierto. Cada capítulo añade una capa nueva y se verifica antes de pasar al siguiente.</p>
+    <div class="road">
+      <div class="item done"><span class="box"></span><span>Cap. 1–2 · Conceptos y diseño del laboratorio</span></div>
+      <div class="item done"><span class="box"></span><span>Cap. 3 · Preparación de DC01: nombre, IP, DNS y hora</span></div>
+      <div class="item done"><span class="box"></span><span>Cap. 4 · Rol AD DS y promoción de <code>corp.lab</code></span></div>
+      <div class="item done"><span class="box"></span><span>Cap. 5 · DNS a fondo: reenviadores, inversa y registros</span></div>
+      <div class="item"><span class="box"></span><span>Cap. 6 · Crear <code>WIN10-01</code> y unirlo al dominio</span></div>
+      <div class="item"><span class="box"></span><span>Cap. 7 · OU, usuarios y grupos</span></div>
+      <div class="item"><span class="box"></span><span>Cap. 8 · Carpetas compartidas y permisos NTFS</span></div>
+      <div class="item"><span class="box"></span><span>Cap. 9–10 · GPO: funcionamiento y laboratorios</span></div>
+      <div class="item"><span class="box"></span><span>Cap. 11 · Troubleshooting de AD, DNS y GPO</span></div>
+      <div class="item"><span class="box"></span><span>Cap. 12 · Respaldo, mantenimiento y seguridad básica</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding-top:0">
+  <div class="container">
+    <div class="cta-box">
+      <span class="eyebrow" style="justify-content:center">Siguiente paso</span>
+      <h2 class="title" style="margin-bottom:.4rem">Este laboratorio sigue creciendo</h2>
+      <p class="muted" style="max-width:620px;margin-inline:auto">Cliente unido al dominio, unidades organizativas, permisos y políticas de grupo. La bitácora se actualiza con cada sesión, incluidas las que salen mal.</p>
+      <div class="btns">
+        <a class="btn primary" href="../index.html#contacto">Hablar conmigo</a>
+        <a class="btn ghost" href="../index.html#laboratorios">Ver otros laboratorios</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container foot">
+    <span>© <span id="year"></span> Wilmer Hernandez · Valledupar, Colombia</span>
+    <span><a href="../index.html">Portafolio</a> · <a href="mailto:bawilmeer@gmail.com">bawilmeer@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
