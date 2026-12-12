@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Laboratorio Windows Server 2022 · AD DS, DNS y GPO — Bitácora | Wilmer Hernandez</title>
-<meta name="description" content="Caso técnico documentado día a día: bosque corp.lab con Windows Server 2022 sobre KVM/libvirt. Active Directory, DNS integrado, verificación con dcdiag y acceso RDP desde Linux.">
+<meta name="description" content="Caso técnico documentado sesión por sesión: bosque corp.lab con Windows Server 2022 sobre KVM/libvirt. Active Directory, DNS integrado, verificación con dcdiag y acceso RDP desde Linux.">
 <meta name="theme-color" content="#0b1020">
 <meta property="og:title" content="Laboratorio Windows Server 2022 — Bitácora de operación">
 <meta property="og:description" content="Cómo se construyó y verificó un dominio corp.lab desde cero: cronología, incidencias reales y evidencia.">
@@ -97,7 +97,7 @@ td:first-child{color:var(--text);white-space:nowrap;font-family:'JetBrains Mono'
 .day::before{content:"";position:absolute;left:-1.9rem;top:9px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--cyan);box-shadow:0 0 14px rgba(34,211,238,.55)}
 .day.wip::before{border-color:var(--amber);box-shadow:0 0 14px rgba(251,191,36,.5)}
 .day-head{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-bottom:.2rem}
-.day-no{font-weight:800;font-size:1.02rem}
+.log-title{font-weight:800;font-size:1.02rem}
 .when{font-family:'JetBrains Mono',monospace;font-size:.74rem;color:var(--cyan)}
 .status{font-family:'JetBrains Mono',monospace;font-size:.66rem;padding:.14rem .55rem;border-radius:999px;border:1px solid rgba(52,211,153,.35);color:var(--green);background:rgba(52,211,153,.08)}
 .status.wip{border-color:rgba(251,191,36,.35);color:var(--amber);background:rgba(251,191,36,.08)}
@@ -187,10 +187,10 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
   </div>
 
   <div class="kpis">
-    <div class="kpi"><b>4</b><span>sesiones de trabajo</span></div>
+    <div class="kpi"><b>5</b><span>hitos documentados</span></div>
     <div class="kpi"><b>5</b><span>capítulos completados</span></div>
     <div class="kpi"><b>0</b><span>errores en <code>dcdiag /q</code></span></div>
-    <div class="kpi"><b>5/5</b><span>puertos del DC verificados</span></div>
+    <div class="kpi"><b>6</b><span>incidentes resueltos</span></div>
   </div>
 </section>
 
@@ -239,8 +239,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
           </div>
           <div class="node">
             <b>WIN10-01</b>
-            <small>DHCP libvirt · previsto</small>
-            <div><span class="pill wip">capítulo 6</span></div>
+            <small>192.168.122.20 · fija</small>
+            <div><span class="pill wip">RDP operativo · join pendiente</span></div>
           </div>
           <div class="node">
             <b>FILE01</b>
@@ -272,15 +272,15 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
 <section style="padding-top:0">
   <div class="container">
     <span class="eyebrow">Bitácora</span>
-    <h2 class="title">Cuatro sesiones, en orden</h2>
-    <p class="muted" style="max-width:720px">Cada entrada registra el objetivo del día, lo ejecutado, la verificación y el resultado. Es el mismo formato que se usa en un ticket: síntoma, acción, evidencia.</p>
+    <h2 class="title">Cronología del laboratorio</h2>
+    <p class="muted" style="max-width:720px">Cada entrada registra el objetivo de la sesión, lo ejecutado, la verificación y el resultado. Es el mismo formato que se usa en un ticket: síntoma, acción, evidencia.</p>
 
     <div class="log">
 
-      <!-- DIA 1 -->
+      <!-- 25 NOV -->
       <div class="day">
-        <div class="day-head"><span class="day-no">Día 1</span><span class="when">25 nov 2026</span><span class="status">completado</span></div>
-        <p class="goal">Preparar la base de virtualización: hipervisor, red NAT y herramientas de administración.</p>
+        <div class="day-head"><span class="log-title">Infraestructura de virtualización</span><span class="when">25 nov 2026</span><span class="status">completado</span></div>
+        <p class="goal">Preparar la base: hipervisor, red NAT y herramientas de administración.</p>
         <div class="card">
           <h4>Qué se hizo</h4>
           <ul>
@@ -295,10 +295,10 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
         </div>
       </div>
 
-      <!-- DIA 2 -->
+      <!-- 9 DIC -->
       <div class="day">
-        <div class="day-head"><span class="day-no">Día 2</span><span class="when">9 dic 2026</span><span class="status">completado</span></div>
-        <p class="goal">Primeros arranques de Windows Server en la VM y descarte de la configuración que no servía.</p>
+        <div class="day-head"><span class="log-title">Primeros arranques en la VM</span><span class="when">9 dic 2026</span><span class="status">completado</span></div>
+        <p class="goal">Arrancar Windows Server en la VM y descartar la configuración que no servía.</p>
         <div class="card">
           <h4>Qué se hizo</h4>
           <ul>
@@ -313,10 +313,10 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
         </div>
       </div>
 
-      <!-- DIA 3 -->
+      <!-- 10 DIC -->
       <div class="day">
-        <div class="day-head"><span class="day-no">Día 3</span><span class="when">10 dic 2026</span><span class="status">completado</span></div>
-        <p class="goal">Dejar DC01 con identidad definitiva y promover el bosque <code>corp.lab</code>.</p>
+        <div class="day-head"><span class="log-title">Bosque <code>corp.lab</code> promovido</span><span class="when">10 dic 2026</span><span class="status">completado</span></div>
+        <p class="goal">Dejar DC01 con identidad definitiva y promover el bosque.</p>
         <div class="card">
           <h4>Qué se hizo</h4>
           <ul>
@@ -333,16 +333,16 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
         </div>
       </div>
 
-      <!-- DIA 4 -->
-      <div class="day wip">
-        <div class="day-head"><span class="day-no">Día 4</span><span class="when">11 dic 2026</span><span class="status wip">en curso</span></div>
+      <!-- 11 DIC -->
+      <div class="day">
+        <div class="day-head"><span class="log-title">DNS, RDP y documentación</span><span class="when">11 dic 2026</span><span class="status">completado</span></div>
         <p class="goal">DNS avanzado, administración remota por RDP y documentación técnica del proyecto.</p>
         <div class="card">
           <h4>Qué se hizo</h4>
           <ul>
             <li>Reenviadores DNS a <code>1.1.1.1</code> y <code>8.8.8.8</code> para que el DC resuelva Internet por los clientes.</li>
             <li>Zona inversa <code>122.168.192.in-addr.arpa</code> integrada en AD, para resolver IP → nombre.</li>
-            <li>Registros de práctica: <code>file01</code> → <code>192.168.122.11</code> con PTR automático, y alias <code>archivos</code> → <code>file01.corp.lab</code>.</li>
+            <li>Registros de práctica: <code>file01</code> → <code>192.168.122.11</code> y alias <code>archivos</code> → <code>file01.corp.lab</code>.</li>
             <li>Verificación de los registros SRV de LDAP y Kerberos que usan los clientes para localizar el DC.</li>
             <li>Habilitación de Escritorio remoto en el servidor y conexión desde CachyOS con Remmina sobre FreeRDP.</li>
             <li>Documentación de los capítulos 1 a 5 en Obsidian: cada comando con su desglose, efecto real y momento de ejecución.</li>
@@ -350,7 +350,27 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
           <h4>Verificación</h4>
           <p>Los puertos <code>53</code>, <code>88</code>, <code>389</code>, <code>445</code> y <code>3389</code> responden desde el host. <code>nslookup corp.lab</code> devuelve <code>192.168.122.10</code>.</p>
           <h4>Resultado</h4>
-          <p>Pendiente la comprobación final de la zona inversa y el alias. Siguiente hito: crear <code>WIN10-01</code> y unirlo al dominio.</p>
+          <p>Zona directa, alias y reenvío externo funcionando. La comprobación inversa completa y los dos incidentes de red aparecerían en la sesión siguiente.</p>
+        </div>
+      </div>
+
+      <!-- 12 DIC -->
+      <div class="day wip">
+        <div class="day-head"><span class="log-title">DNS cerrado, dos incidentes y cliente listo</span><span class="when">12 dic 2026</span><span class="status wip">en curso</span></div>
+        <p class="goal">Cerrar el capítulo 5 con evidencia, resolver la falta de Internet del DC y dejar el cliente preparado para el dominio.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>Verificación extremo a extremo de la zona inversa: PTR de <code>DC01</code> y de <code>file01</code>, CNAME <code>archivos</code> y SRV de LDAP.</li>
+            <li>Incidente de red: UFW en el host bloqueaba el forwarding. Captura en <code>virbr0</code> con cinco SYN sin respuesta y el ICMP sí devuelto; se añadió una regla <code>route allow</code> solo para <code>virbr0</code> → <code>wlan0</code>.</li>
+            <li>Incidente de resolución: <code>nslookup</code> elegía <code>::1</code> y abortaba a los 2 s; el cliente DNS del DC quedó solo en IPv4 y el PTR de <code>file01</code> se completó con <code>Add-DnsServerResourceRecordPtr</code>.</li>
+            <li>Creación de <code>WIN10-01</code> con Windows 10 Pro, IP fija <code>192.168.122.20</code> y DNS <code>192.168.122.10</code>.</li>
+            <li>RDP verificado desde Remmina: el puerto respondía pero la cuenta local no tenía contraseña; Windows rechaza cuentas sin contraseña por red. Se asignó una y la sesión entró.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p><code>Test-NetConnection 8.8.8.8 -Port 53</code> y <code>1.1.1.1 -Port 443</code> devuelven <code>True</code>; <code>dig -x 192.168.122.11</code> responde <code>file01.corp.lab.</code>; la sesión RDP queda establecida sobre <code>192.168.122.20:3389</code>.</p>
+          <h4>Resultado</h4>
+          <p>Capítulo 5 cerrado con resolución directa e inversa completa. <code>WIN10-01</code> responde por RDP y espera la unión a <code>corp.lab</code> del capítulo 6.</p>
         </div>
       </div>
 
@@ -394,6 +414,24 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
       <h3>Aviso de KWallet al abrir Remmina</h3>
       <p>El plugin <code>remmina-plugin-kwallet.so</code> no cargaba por falta de <code>libKF5Wallet.so.5</code>. No afecta la conexión: solo impide guardar contraseñas en el llavero de KDE.</p>
       <p><b>Decisión:</b> no instalar dependencias de KDE en un entorno que no las usa. Se documenta el aviso y se escribe la clave cuando haga falta.</p>
+    </div>
+
+    <div class="incident">
+      <span class="tag">Incidencia 05 · Red</span>
+      <h3>El DC hacía ping a Internet pero ningún TCP salía</h3>
+      <p><code>Test-NetConnection 1.1.1.1 -Port 443</code> devolvía <code>PingSucceeded: True</code> y <code>TcpTestSucceeded: False</code>. <code>ipconfig /all</code> estaba perfecto: IP fija, puerta de enlace y DNS correctos.</p>
+      <p><b>Diagnóstico:</b> captura con <code>dumpcap</code> en <code>virbr0</code> mostró cinco SYN hacia <code>8.8.8.8:53</code> sin una sola respuesta, y el ICMP <em>echo reply</em> sí volviendo. La asimetría descartó Windows: un filtro trataba distinto ICMP y TCP. <code>systemctl is-active ufw</code> respondió <code>active</code> desde las 07:06, con <code>DEFAULT_FORWARD_POLICY="DROP"</code>. UFW acepta <code>echo-request</code> explícitamente en la cadena de forward; el TCP caía en la política <code>DROP</code>.</p>
+      <p><b>Solución:</b> <code>ufw route allow in on virbr0 out on wlan0</code>. Solo el tráfico que nace en la red de las VM y sale por Wi-Fi; el retorno lo cubre <code>RELATED,ESTABLISHED</code>. La captura posterior ya muestra el handshake completo en <code>wlan0</code> y el SYN-ACK entrando por <code>virbr0</code>.</p>
+      <p><b>Evidencia:</b> <code>Test-NetConnection 8.8.8.8 -Port 53</code> y <code>1.1.1.1 -Port 443</code> en <code>True</code>; regla persistida en <code>/etc/ufw/user.rules</code>.</p>
+    </div>
+
+    <div class="incident">
+      <span class="tag">Incidencia 06 · DNS</span>
+      <h3>nslookup daba timeout con <code>Server: UnKnown</code></h3>
+      <p><code>nslookup 192.168.122.10</code> respondía <code>DNS request timed out</code> y <code>Server: UnKnown / Address: ::1</code>, pese a que la zona inversa existía.</p>
+      <p><b>Diagnóstico:</b> dos fallos superpuestos. Primero, <code>nslookup</code> toma el primer servidor de la lista —<code>::1</code>— y no reintenta con el segundo; el resolvedor de Windows sí lo hace, por eso el resto del sistema resolvía. Segundo, el PTR de <code>file01</code> faltaba: el registro A se creó sin <code>-CreatePtr</code> y A y PTR son dos objetos distintos.</p>
+      <p><b>Solución:</b> dejar el cliente DNS del DC solo en <code>192.168.122.10</code> y completar el inverso con <code>Add-DnsServerResourceRecordPtr -Name "11" -ZoneName "122.168.192.in-addr.arpa" -PtrDomainName "file01.corp.lab"</code>.</p>
+      <p><b>Evidencia:</b> desde el host, <code>dig -x 192.168.122.10</code> → <code>DC01.corp.lab.</code> y <code>dig -x 192.168.122.11</code> → <code>file01.corp.lab.</code>; el SOA inverso subió al serial 3.</p>
     </div>
   </div>
 </section>
