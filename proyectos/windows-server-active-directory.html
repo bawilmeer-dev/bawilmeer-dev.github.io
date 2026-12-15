@@ -186,10 +186,10 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
   </div>
 
   <div class="kpis">
-    <div class="kpi"><b>5</b><span>hitos documentados</span></div>
-    <div class="kpi"><b>5</b><span>capítulos completados</span></div>
+    <div class="kpi"><b>7</b><span>hitos documentados</span></div>
+    <div class="kpi"><b>7</b><span>capítulos completados</span></div>
     <div class="kpi"><b>0</b><span>errores en <code>dcdiag /q</code></span></div>
-    <div class="kpi"><b>6</b><span>incidentes resueltos</span></div>
+    <div class="kpi"><b>7</b><span>incidentes resueltos</span></div>
   </div>
 </section>
 
@@ -239,7 +239,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
           <div class="node">
             <b>WIN10-01</b>
             <small>192.168.122.20 · fija</small>
-            <div><span class="pill wip">RDP operativo · join pendiente</span></div>
+            <div><span class="pill">Windows 10 Pro · unido a corp.lab</span></div>
           </div>
           <div class="node">
             <b>FILE01</b>
@@ -260,7 +260,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
         <tr><td>Nivel funcional</td><td>Windows Server 2016 (<code>WinThreshold</code>)</td><td>El más alto que expone Server 2022</td></tr>
         <tr><td>DNS</td><td>Zona integrada en AD, solo actualizaciones seguras</td><td>Replicación automática y sin registros basura</td></tr>
         <tr><td>Reenviadores</td><td><code>1.1.1.1</code>, <code>8.8.8.8</code></td><td>El DC resuelve Internet; los clientes no preguntan fuera</td></tr>
-        <tr><td>Cliente previsto</td><td>Windows 10 Pro · <code>WIN10-01</code></td><td>Home no se une a dominio</td></tr>
+        <tr><td>Cliente</td><td><code>WIN10-01</code> · Windows 10 Pro</td><td>Unido a <code>corp.lab</code>; IP fija <code>192.168.122.20</code>, DNS <code>192.168.122.10</code></td></tr>
+        <tr><td>Directorio</td><td>5 usuarios · 3 grupos · 11 OU</td><td>OU por área, grupos globales y grupo local de dominio listo para permisos NTFS</td></tr>
         <tr><td>Acceso remoto</td><td>RDP 3389 desde Remmina/FreeRDP</td><td>Administración sin consola virt-viewer</td></tr>
       </table>
     </div>
@@ -353,9 +354,9 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
         </div>
       </div>
 
-      <!-- 12 DIC -->
-      <div class="day wip">
-        <div class="day-head"><span class="log-title">DNS cerrado, dos incidentes y cliente listo</span><span class="status wip">en curso</span></div>
+      <!-- DNS Y CLIENTE -->
+      <div class="day">
+        <div class="day-head"><span class="log-title">DNS cerrado, dos incidentes y cliente listo</span><span class="status">completado</span></div>
         <p class="goal">Cerrar el capítulo 5 con evidencia, resolver la falta de Internet del DC y dejar el cliente preparado para el dominio.</p>
         <div class="card">
           <h4>Qué se hizo</h4>
@@ -369,7 +370,46 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
           <h4>Verificación</h4>
           <p><code>Test-NetConnection 8.8.8.8 -Port 53</code> y <code>1.1.1.1 -Port 443</code> devuelven <code>True</code>; <code>dig -x 192.168.122.11</code> responde <code>file01.corp.lab.</code>; la sesión RDP queda establecida sobre <code>192.168.122.20:3389</code>.</p>
           <h4>Resultado</h4>
-          <p>Capítulo 5 cerrado con resolución directa e inversa completa. <code>WIN10-01</code> responde por RDP y espera la unión a <code>corp.lab</code> del capítulo 6.</p>
+          <p>Capítulo 5 cerrado con resolución directa e inversa completa. <code>WIN10-01</code> responde por RDP y queda listo para la unión a <code>corp.lab</code> del capítulo 6.</p>
+        </div>
+      </div>
+
+      <!-- CLIENTE UNIDO -->
+      <div class="day">
+        <div class="day-head"><span class="log-title">Cliente unido al dominio <code>corp.lab</code></span><span class="status">completado</span></div>
+        <p class="goal">Resolver el fallo de unión, dejar el canal seguro con el DC y verificar el registro DNS del equipo.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>Diagnóstico del intento fallido: grupo de trabajo llamado <code>CORP.LAB</code>, zona horaria <code>Romance Standard Time</code> (UTC+1) y sesión local <code>WIN10-01\soporte</code> con token de administrador filtrado por UAC.</li>
+            <li>Zona horaria corregida a <code>SA Pacific Standard Time</code> (UTC−5), PowerShell elevado mediante UAC y unión con <code>Add-Computer -DomainName corp.lab -Credential CORP\Administrator</code>.</li>
+            <li>Reinicio, comprobación del canal seguro y primer inicio de sesión con <code>CORP\Administrator</code>; Windows creó el perfil de dominio.</li>
+            <li>Verificación del alta del equipo en AD y de los registros A/PTR creados por actualización dinámica.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p><code>Test-ComputerSecureChannel</code> → <code>True</code>; <code>dig win10-01.corp.lab A</code> → <code>192.168.122.20</code>; PTR de <code>.20</code> → <code>win10-01.corp.lab.</code>; el serial SOA de <code>corp.lab</code> pasó de 25 a 28.</p>
+          <h4>Resultado</h4>
+          <p><code>WIN10-01</code> forma parte de <code>corp.lab</code>; la incidencia quedó documentada como <code>06.1</code> y el equipo listo para moverlo a su contenedor definitivo.</p>
+        </div>
+      </div>
+
+      <!-- ESTRUCTURA ORGANIZATIVA -->
+      <div class="day">
+        <div class="day-head"><span class="log-title">OU, usuarios, grupos y equipo en su sitio</span><span class="status">completado</span></div>
+        <p class="goal">Cerrar el capítulo 7: estructura de OU operativa, cinco cuentas, tres grupos y el cliente fuera de <code>Computers</code>.</p>
+        <div class="card">
+          <h4>Qué se hizo</h4>
+          <ul>
+            <li>OU de empresa creadas por interfaz: <code>Empresa</code> con <code>Usuarios</code> (<code>Ventas</code>, <code>IT</code>, <code>Administracion</code>), <code>Equipos</code> (<code>Estaciones</code>, <code>Servidores</code>), <code>Grupos</code> y <code>Servicios</code>.</li>
+            <li>Cinco usuarios habilitados en su OU: <code>aperez</code> y <code>lgomez</code> (Ventas), <code>esolano</code> (IT), <code>cdiaz</code> y <code>sramirez</code> (Administracion). Contraseña temporal con cambio obligatorio en el próximo inicio; <code>esolano</code> ya la cambió al iniciar sesión.</li>
+            <li>Tres grupos de seguridad: <code>G_ventas</code> y <code>G_IT</code> (global) con sus miembros, y <code>DL_Ventas_Modificar</code> (local de dominio) conteniendo <code>G_ventas</code>.</li>
+            <li><code>WIN10-01</code> movido de <code>Computers</code> a <code>Empresa\Equipos\Estaciones</code>.</li>
+            <li><code>redircmp</code> apuntando a <code>OU=Estaciones,OU=Equipos,OU=Empresa,DC=corp,DC=lab</code>: los equipos nuevos caen directamente en la OU de estaciones.</li>
+          </ul>
+          <h4>Verificación</h4>
+          <p>Consulta LDAP y WinRM contra DC01: 11 OU (10 de empresa + <code>Domain Controllers</code>), 5 usuarios habilitados, 3 grupos con alcance y categoría correctos, <code>WIN10-01</code> en <code>OU=Estaciones,...</code> y el atributo <code>wellKnownObjects</code> del dominio apuntando a esa OU. DNS del cliente: A y PTR correctos.</p>
+          <h4>Resultado</h4>
+          <p>Capítulo 7 cerrado. La cadena <code>usuario → G_ventas → DL_Ventas_Modificar</code> queda lista para los permisos NTFS del capítulo 8.</p>
         </div>
       </div>
 
@@ -431,6 +471,15 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
       <p><b>Diagnóstico:</b> dos fallos superpuestos. Primero, <code>nslookup</code> toma el primer servidor de la lista —<code>::1</code>— y no reintenta con el segundo; el resolvedor de Windows sí lo hace, por eso el resto del sistema resolvía. Segundo, el PTR de <code>file01</code> faltaba: el registro A se creó sin <code>-CreatePtr</code> y A y PTR son dos objetos distintos.</p>
       <p><b>Solución:</b> dejar el cliente DNS del DC solo en <code>192.168.122.10</code> y completar el inverso con <code>Add-DnsServerResourceRecordPtr -Name "11" -ZoneName "122.168.192.in-addr.arpa" -PtrDomainName "file01.corp.lab"</code>.</p>
       <p><b>Evidencia:</b> desde el host, <code>dig -x 192.168.122.10</code> → <code>DC01.corp.lab.</code> y <code>dig -x 192.168.122.11</code> → <code>file01.corp.lab.</code>; el SOA inverso subió al serial 3.</p>
+    </div>
+
+    <div class="incident">
+      <span class="tag">Incidencia 06.1 · Unión al dominio</span>
+      <h3><code>WIN10-01</code> no se unía: workgroup, zona horaria y token filtrado</h3>
+      <p>En la pantalla de inicio aparecía la ficha <code>CORP\Administrator</code>, pero al escribir la contraseña del dominio no se creaba perfil ni el equipo aparecía en <code>Computers</code>.</p>
+      <p><b>Diagnóstico:</b> <code>whoami</code> devolvía <code>WIN10-01\soporte</code> y el script de comprobación <code>PartOfDomain=False</code> con <code>Domain=CORP.LAB</code>: el grupo de trabajo se llamaba igual que el dominio. Además la zona horaria era <code>Romance Standard Time</code> (UTC+1) frente a UTC−5 del DC, y la sesión local llevaba el token de administrador filtrado por UAC; <code>IsInRole(Administrators)</code> devolvía <code>False</code>. <code>nltest /dsgetdc:corp.lab</code> sí encontraba al DC, así que el DNS estaba bien.</p>
+      <p><b>Solución:</b> cambiar la zona a <code>SA Pacific Standard Time</code>, abrir PowerShell elevado mediante UAC y ejecutar <code>Add-Computer -DomainName corp.lab -Credential CORP\Administrator</code>. Tras el reinicio, <code>Test-ComputerSecureChannel</code> devolvió <code>True</code> y el inicio de sesión creó el perfil <code>Administrator.CORP</code>.</p>
+      <p><b>Evidencia:</b> <code>dig win10-01.corp.lab A</code> → <code>192.168.122.20</code>; PTR <code>.20</code> → <code>win10-01.corp.lab.</code>; SOA de <code>corp.lab</code> de serial 25 a 28.</p>
     </div>
   </div>
 </section>
@@ -525,6 +574,58 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
 <span class="k">dcdiag</span> /q</pre>
       <p>Orden de diagnóstico aplicado en todo el proyecto: VM → red → puerto → servicio → registro DNS → credenciales. Nunca se salta una capa sin evidencia de la anterior.</p>
     </details>
+
+    <details>
+      <summary>5 · Unir WIN10-01 al dominio — interfaz y PowerShell</summary>
+      <p>En Windows 10 la ruta de la guía (Windows 11) no existe tal cual: se entra por <b>Configuración avanzada del sistema</b> o <code>sysdm.cpl</code> → <b>Nombre de equipo</b> → <b>Cambiar…</b> → <b>Dominio</b> → <code>corp.lab</code>.</p>
+      <pre><span class="c"># El cliente debe resolver el dominio con un único DNS: 192.168.122.10</span>
+<span class="k">Resolve-DnsName</span> corp.lab -Type SOA
+<span class="k">nltest</span> /dsgetdc:corp.lab
+
+<span class="c"># Unión por PowerShell elevado (UAC); pide credenciales del dominio</span>
+<span class="k">Add-Computer</span> -DomainName corp.lab -Credential CORP\Administrator -Restart -Force
+
+<span class="c"># Después del reinicio: canal seguro y cuenta de dominio</span>
+<span class="k">Test-ComputerSecureChannel</span> -Verbose
+<span class="k">whoami</span>  <span class="c"># CORP\Administrator</span></pre>
+      <p><b>Verificación:</b> <code>Test-ComputerSecureChannel</code> → <code>True</code>; en el DC, <code>WIN10-01</code> aparece como objeto de equipo con Windows 10 Pro y su A/PTR se registra por actualización dinámica: <code>win10-01.corp.lab</code> → <code>192.168.122.20</code>.</p>
+    </details>
+
+    <details>
+      <summary>6 · OU, usuarios, grupos y equipo en su sitio</summary>
+      <pre><span class="c"># Mover el equipo fuera del contenedor por defecto Computers</span>
+<span class="k">Get-ADComputer</span> WIN10-01 | <span class="k">Move-ADObject</span> -TargetPath "OU=Estaciones,OU=Equipos,OU=Empresa,DC=corp,DC=lab"
+
+<span class="c"># Los equipos nuevos caen directamente en Estaciones</span>
+<span class="k">redircmp</span> "OU=Estaciones,OU=Equipos,OU=Empresa,DC=corp,DC=lab"
+
+<span class="c"># Cinco usuarios, cada uno en la OU de su área, cambio obligatorio al entrar</span>
+$clave = <span class="k">ConvertTo-SecureString</span> "Temporal#2026" -AsPlainText -Force
+$base  = "OU=Usuarios,OU=Empresa,DC=corp,DC=lab"
+$usuarios = @(
+  @{ Nombre="Ana Perez";     Given="Ana";    Sur="Perez";   Sam="aperez";   OU="Ventas" },
+  @{ Nombre="Luis Gomez";    Given="Luis";   Sur="Gomez";   Sam="lgomez";   OU="Ventas" },
+  @{ Nombre="Erick Solano";  Given="Erick";  Sur="Solano";  Sam="esolano";  OU="IT" },
+  @{ Nombre="Carlos Diaz";   Given="Carlos"; Sur="Diaz";    Sam="cdiaz";    OU="Administracion" },
+  @{ Nombre="Sofia Ramirez"; Given="Sofia";  Sur="Ramirez"; Sam="sramirez"; OU="Administracion" }
+)
+$usuarios | <span class="k">ForEach-Object</span> {
+  <span class="k">New-ADUser</span> -Name $_.Nombre -GivenName $_.Given -Surname $_.Sur `
+    -SamAccountName $_.Sam -UserPrincipalName "$($_.Sam)@corp.lab" `
+    -Path "OU=$($_.OU),$base" -AccountPassword $clave -Enabled $true -ChangePasswordAtLogon $true
+}
+
+<span class="c"># Grupos por alcance: globales para personas, local de dominio para permisos</span>
+<span class="k">New-ADGroup</span> -Name "G_ventas" -SamAccountName "G_ventas" -GroupScope Global -GroupCategory Security -Path "OU=Grupos,OU=Empresa,DC=corp,DC=lab"
+<span class="k">New-ADGroup</span> -Name "G_IT" -SamAccountName "G_IT" -GroupScope Global -GroupCategory Security -Path "OU=Grupos,OU=Empresa,DC=corp,DC=lab"
+<span class="k">New-ADGroup</span> -Name "DL_Ventas_modificar" -SamAccountName "DL_Ventas_Modificar" -GroupScope DomainLocal -GroupCategory Security -Path "OU=Grupos,OU=Empresa,DC=corp,DC=lab"
+
+<span class="c"># Pertenencia: cuentas al global, global al local de dominio</span>
+<span class="k">Add-ADGroupMember</span> -Identity G_ventas -Members aperez, lgomez
+<span class="k">Add-ADGroupMember</span> -Identity G_IT -Members esolano
+<span class="k">Add-ADGroupMember</span> -Identity DL_Ventas_Modificar -Members G_ventas</pre>
+      <p><b>Comprobación:</b> <code>Get-ADComputer WIN10-01 -Properties DistinguishedName</code> devuelve <code>OU=Estaciones,OU=Equipos,OU=Empresa,DC=corp,DC=lab</code>; <code>Get-ADGroupMember G_ventas</code> muestra <code>aperez</code> y <code>lgomez</code>; <code>Get-ADGroupMember DL_Ventas_Modificar</code> muestra <code>G_ventas</code>; <code>wellKnownObjects</code> del dominio apunta a la OU de estaciones. El alta real del laboratorio se hizo por interfaz en ADUC; el bloque es el equivalente reproducible.</p>
+    </details>
   </div>
 </section>
 
@@ -535,7 +636,8 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
     <h2 class="title">Competencias con evidencia, no con adjetivos</h2>
     <div class="card" style="margin-top:1.2rem">
       <div class="skillrow"><b>Administración de Windows Server</b><span>Instalación, roles, servicios, comprobación de estado y configuración de red en Server 2022.</span></div>
-      <div class="skillrow"><b>Active Directory</b><span>Diseño de bosque y dominio, promoción de DC, catálogo global, verificación de FSMO y replicación.</span></div>
+      <div class="skillrow"><b>Active Directory</b><span>Diseño de bosque y dominio, promoción de DC, OU, usuarios, grupos globales y locales de dominio, <code>redircmp</code>, catálogo global y verificación de FSMO/replicación.</span></div>
+      <div class="skillrow"><b>Identidades y soporte</b><span>Alta de cuentas con cambio obligatorio de contraseña, grupos por alcance, cadena AGDLP y diagnóstico de unión de clientes (DNS, Kerberos, hora y UAC).</span></div>
       <div class="skillrow"><b>DNS corporativo</b><span>Zonas integradas en AD, reenviadores, zona inversa, registros A/CNAME/SRV y diagnóstico con <code>dcdiag</code>.</span></div>
       <div class="skillrow"><b>Virtualización</b><span>KVM/QEMU sobre libvirt, red NAT, discos qcow2, instantáneas como punto de retorno.</span></div>
       <div class="skillrow"><b>Troubleshooting metódico</b><span>Diagnóstico por capas con evidencia: dependencias con <code>ldd</code>, estado de VM, puertos TCP, servicios.</span></div>
@@ -556,12 +658,13 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
       <div class="item done"><span class="box"></span><span>Cap. 3 · Preparación de DC01: nombre, IP, DNS y hora</span></div>
       <div class="item done"><span class="box"></span><span>Cap. 4 · Rol AD DS y promoción de <code>corp.lab</code></span></div>
       <div class="item done"><span class="box"></span><span>Cap. 5 · DNS a fondo: reenviadores, inversa y registros</span></div>
-      <div class="item"><span class="box"></span><span>Cap. 6 · Crear <code>WIN10-01</code> y unirlo al dominio</span></div>
-      <div class="item"><span class="box"></span><span>Cap. 7 · OU, usuarios y grupos</span></div>
+      <div class="item done"><span class="box"></span><span>Cap. 6 · Unir <code>WIN10-01</code> a <code>corp.lab</code> y verificar el canal seguro</span></div>
+      <div class="item done"><span class="box"></span><span>Cap. 7 · OU, usuarios y grupos de seguridad</span></div>
       <div class="item"><span class="box"></span><span>Cap. 8 · Carpetas compartidas y permisos NTFS</span></div>
       <div class="item"><span class="box"></span><span>Cap. 9–10 · GPO: funcionamiento y laboratorios</span></div>
       <div class="item"><span class="box"></span><span>Cap. 11 · Troubleshooting de AD, DNS y GPO</span></div>
       <div class="item"><span class="box"></span><span>Cap. 12 · Respaldo, mantenimiento y seguridad básica</span></div>
+      <div class="item"><span class="box"></span><span>Extra · DHCP en DC01 para nuevas estaciones</span></div>
     </div>
   </div>
 </section>
@@ -572,7 +675,7 @@ footer{border-top:1px solid var(--line);padding:2rem 0;margin-top:2rem}
     <div class="cta-box">
       <span class="eyebrow" style="justify-content:center">Siguiente paso</span>
       <h2 class="title" style="margin-bottom:.4rem">Este laboratorio sigue creciendo</h2>
-      <p class="muted" style="max-width:620px;margin-inline:auto">Cliente unido al dominio, unidades organizativas, permisos y políticas de grupo. La bitácora se actualiza con cada sesión, incluidas las que salen mal.</p>
+      <p class="muted" style="max-width:620px;margin-inline:auto">El cliente ya está unido, las OU organizadas y los grupos listos. Siguen las carpetas compartidas con permisos NTFS y las políticas de grupo; la bitácora se actualiza con cada sesión, incluidas las que salen mal.</p>
       <div class="btns">
         <a class="btn primary" href="../index.html#contacto">Hablar conmigo</a>
         <a class="btn ghost" href="../index.html#laboratorios">Ver otros laboratorios</a>
